@@ -166,7 +166,7 @@ class ConsumerInput(Intake):
 
 
 class PartitionInput(Intake):
-    '分组路由由负责人核对队列编号与分组字段后，执行启用分组。'
+    '分组路由由负责人核对队列编号、分组字段与消费组别后，登记并行上限并执行启用分组。'
     field_1: str = Field(
         alias='队列编号',
         min_length=1,
@@ -179,19 +179,24 @@ class PartitionInput(Intake):
         alias='消费组别',
         min_length=1,
     )
-    field_4: str | None = Field(
-        alias='登记编号',
+    field_4: int | None = Field(
+        alias='并行上限',
+        ge=0,
         default=None,
     )
     field_5: str | None = Field(
-        alias='负责人',
+        alias='登记编号',
         default=None,
     )
     field_6: str | None = Field(
-        alias='生效版本',
+        alias='负责人',
         default=None,
     )
     field_7: str | None = Field(
+        alias='生效版本',
+        default=None,
+    )
+    field_8: str | None = Field(
         alias='附注',
         default=None,
     )
